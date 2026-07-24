@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-brand-panel register-brand-panel">
+            <div class="brand-badge">BillMate</div>
+
+            <h1>Start Your Smart Billing Journey</h1>
+
+            <p>
+                Create your business account and manage invoices, products, customers,
+                payments, ledger accounts, stock and reports with a modern interface.
+            </p>
+
+            <div class="auth-feature-list">
+                <div>Professional Invoice System</div>
+                <div>Customer Account Ledger</div>
+                <div>Inventory & Low Stock Tracking</div>
+                <div>Secure Business Dashboard</div>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-card register-card">
+                <h2>Create Account</h2>
+                <p class="auth-subtitle">Register to start using BillMate</p>
+
+                {% if error %}
+                    <div class="error-box">{{ error }}</div>
+                {% endif %}
+
+                {% if success %}
+                    <div class="success-box">{{ success }}</div>
+                {% endif %}
+
+                <form action="/register" method="POST">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" name="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Minimum 6 characters" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirm_password" placeholder="Re-enter password" required>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Create Account</button>
+                </form>
+
+                <div class="auth-switch">
+                    <p>Already have an account?</p>
+                    <a href="/login">Login here</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

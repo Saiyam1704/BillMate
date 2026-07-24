@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BillMate - Billing App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>
+            <strong>BillMate</strong>
+        </div>
+
+        <div>
+            <a href="/download_backup" class="top-btn">Download Backup</a>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <h1>BillMate Dashboard</h1>
+        <p>Smart Billing, Invoice, Stock and Customer Ledger System</p>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <h2>{{ total_customers }}</h2>
+                <p>Total Customers</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_products }}</h2>
+                <p>Total Products</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ total_invoices }}</h2>
+                <p>Total Active Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ cancelled_invoices }}</h2>
+                <p>Cancelled Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_sales }}</h2>
+                <p>Total Sales</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_amount_paid }}</h2>
+                <p>Total Paid</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_balance_amount }}</h2>
+                <p>Invoice Balance</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_ledger_balance }}</h2>
+                <p>Customer Ledger Pending</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_gst }}</h2>
+                <p>Total GST</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ low_stock }}</h2>
+                <p>Low Stock Products</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ paid_invoices }}</h2>
+                <p>Paid Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ unpaid_invoices }}</h2>
+                <p>Unpaid Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ partial_invoices }}</h2>
+                <p>Partial Invoices</p>
+            </div>
+        </div>
+
+        <div class="menu-buttons">
+            <a href="/create_invoice" class="btn">Create Invoice</a>
+            <a href="/invoices" class="btn">Invoice History</a>
+            <a href="/customer_ledger" class="btn">Customer Ledger</a>
+            <a href="/customers" class="btn">Customers</a>
+            <a href="/products" class="btn">Products</a>
+            <a href="/business_profile" class="btn">Business Profile</a>
+            <a href="/low_stock" class="btn">Low Stock Products</a>
+            <a href="/reports" class="btn">Sales Reports</a>
+        </div>
+    </div>
+
+</body>
+</html>

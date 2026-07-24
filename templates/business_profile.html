@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Business Profile - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Business Profile</h1>
+
+        <form action="/update_business_profile" method="POST" class="form-box">
+
+            <input type="text" name="shop_name" placeholder="Shop / Business Name" value="{{ profile[1] }}" required>
+
+            <input type="text" name="owner_name" placeholder="Owner Name" value="{{ profile[2] }}" required>
+
+            <input type="text" name="phone" placeholder="Phone Number" value="{{ profile[3] }}" required>
+
+            <input type="email" name="email" placeholder="Email" value="{{ profile[4] }}">
+
+            <input type="text" name="address" placeholder="Business Address" value="{{ profile[5] }}">
+
+            <input type="text" name="gstin" placeholder="GSTIN" value="{{ profile[6] }}">
+
+            <input type="text" name="upi_id" placeholder="UPI ID" value="{{ profile[7] }}">
+
+            <input type="text" name="bank_details" placeholder="Bank Details" value="{{ profile[8] }}">
+
+            <button type="submit">Update Business Profile</button>
+        </form>
+
+        <div class="note-box">
+            <p><strong>Note:</strong> These details will appear on your invoice page and PDF invoice.</p>
+        </div>
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

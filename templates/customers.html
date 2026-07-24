@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customers - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Customer Management</h1>
+
+        <form action="/add_customer" method="POST" class="form-box">
+            <input type="text" name="name" placeholder="Customer Name" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email">
+            <input type="text" name="address" placeholder="Address">
+            <input type="text" name="gstin" placeholder="GSTIN">
+
+            <button type="submit">Add Customer</button>
+        </form>
+
+        <h2>Customer List</h2>
+
+        <form action="/customers" method="GET" class="search-box">
+            <input type="text" name="search" placeholder="Search by name, phone, email or GSTIN" value="{{ search }}">
+            <button type="submit">Search</button>
+            <a href="/customers" class="clear-btn">Clear</a>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>GSTIN</th>
+                <th>Action</th>
+            </tr>
+
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer[0] }}</td>
+                <td>{{ customer[1] }}</td>
+                <td>{{ customer[2] }}</td>
+                <td>{{ customer[3] }}</td>
+                <td>{{ customer[4] }}</td>
+                <td>{{ customer[5] }}</td>
+                <td>
+                    <a href="/edit_customer/{{ customer[0] }}" class="small-btn">Edit</a>
+
+                    <a href="/delete_customer/{{ customer[0] }}" class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this customer?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

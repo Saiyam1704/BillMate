@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Ledger - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Customer Ledger</h1>
+
+        <div class="note-box">
+            <p><strong>Total Pending Amount:</strong> ₹{{ total_pending }}</p>
+            <p>This page shows customer-wise pending balance like a modern shop ledger / khata system.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Current Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for customer in customers %}
+            <tr>
+                <td>{{ customer[0] }}</td>
+                <td>{{ customer[1] }}</td>
+                <td>{{ customer[2] }}</td>
+                <td>{{ customer[3] }}</td>
+                <td>₹{{ customer[4] }}</td>
+
+                <td>
+                    {% if customer[4] > 0 %}
+                        <span class="status-unpaid">Pending</span>
+                    {% else %}
+                        <span class="status-paid">Clear</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/view_customer_ledger/{{ customer[0] }}" class="small-btn">View Ledger</a>
+
+                    {% if customer[4] > 0 %}
+                        <a href="/receive_payment/{{ customer[0] }}" class="small-btn">Receive Payment</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if customers|length == 0 %}
+            <div class="note-box">
+                <p>No customers found.</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

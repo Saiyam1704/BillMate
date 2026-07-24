@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Edit Product</h1>
+
+        <form action="/update_product/{{ product[0] }}" method="POST" class="form-box">
+            <input type="text" name="name" value="{{ product[1] }}" placeholder="Product Name" required>
+
+            <input type="text" name="category" value="{{ product[2] }}" placeholder="Category">
+
+            <input type="number" step="0.01" name="price" value="{{ product[3] }}" placeholder="Price" required>
+
+            <input type="number" step="0.01" name="gst_rate" value="{{ product[4] }}" placeholder="GST Rate %" required>
+
+            <input type="number" name="stock" value="{{ product[5] }}" placeholder="Stock Quantity" required>
+
+            <input type="text" name="hsn_code" value="{{ product[6] }}" placeholder="HSN Code">
+
+            <button type="submit">Update Product</button>
+        </form>
+
+        <a href="/products" class="back-btn">Back to Products</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Low Stock Products - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Low Stock Products</h1>
+
+        <div class="note-box">
+            <p><strong>Low Stock Alert:</strong> Products with stock quantity 5 or less are shown here.</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>GST %</th>
+                <th>Current Stock</th>
+                <th>HSN Code</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product[0] }}</td>
+                <td>{{ product[1] }}</td>
+                <td>{{ product[2] }}</td>
+                <td>₹{{ product[3] }}</td>
+                <td>{{ product[4] }}%</td>
+                <td>{{ product[5] }}</td>
+                <td>{{ product[6] }}</td>
+                <td>
+                    <span class="status-unpaid">Low Stock</span>
+                </td>
+                <td>
+                    <a href="/edit_product/{{ product[0] }}" class="small-btn">Update Stock</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if products|length == 0 %}
+            <div class="note-box">
+                <p>No low stock products found ✅</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">Back to Home</a>
+        <a href="/products" class="back-btn">Product Management</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice History - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Invoice History</h1>
+
+        <form action="/invoices" method="GET" class="filter-box">
+            <input type="text" name="search" placeholder="Search invoice no or customer" value="{{ search }}">
+
+            <select name="status">
+                <option value="">All Status</option>
+                <option value="Paid" {% if status == "Paid" %}selected{% endif %}>Paid</option>
+                <option value="Unpaid" {% if status == "Unpaid" %}selected{% endif %}>Unpaid</option>
+                <option value="Partial" {% if status == "Partial" %}selected{% endif %}>Partial</option>
+                <option value="Cancelled" {% if status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+            </select>
+
+            <select name="method">
+                <option value="">All Methods</option>
+                <option value="Cash" {% if method == "Cash" %}selected{% endif %}>Cash</option>
+                <option value="UPI" {% if method == "UPI" %}selected{% endif %}>UPI</option>
+                <option value="Card" {% if method == "Card" %}selected{% endif %}>Card</option>
+                <option value="Bank Transfer" {% if method == "Bank Transfer" %}selected{% endif %}>Bank Transfer</option>
+                <option value="Other" {% if method == "Other" %}selected{% endif %}>Other</option>
+            </select>
+
+            <input type="date" name="from_date" value="{{ from_date }}">
+            <input type="date" name="to_date" value="{{ to_date }}">
+
+            <button type="submit">Filter</button>
+            <a href="/invoices" class="clear-btn">Clear</a>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Grand Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Method</th>
+                <th>Due Date</th>
+                <th>Update Payment</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for invoice in invoices %}
+            <tr>
+                <td>{{ invoice[0] }}</td>
+                <td>{{ invoice[1] }}</td>
+                <td>{{ invoice[2] }}</td>
+                <td>{{ invoice[3] }}</td>
+                <td>₹{{ invoice[6] }}</td>
+                <td>₹{{ invoice[8] }}</td>
+                <td>₹{{ invoice[9] }}</td>
+
+                <td>
+                    {% if invoice[12] == 1 %}
+                        <span class="status-cancelled">Cancelled</span>
+                    {% elif invoice[7] == "Paid" %}
+                        <span class="status-paid">Paid</span>
+                    {% elif invoice[7] == "Partial" %}
+                        <span class="status-partial">Partial</span>
+                    {% else %}
+                        <span class="status-unpaid">Unpaid</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ invoice[10] }}</td>
+
+                <td>
+                    {% if invoice[11] %}
+                        {{ invoice[11] }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if invoice[12] == 0 %}
+                    <form action="/update_payment_status/{{ invoice[0] }}" method="POST" class="status-form">
+                        <select name="payment_status">
+                            <option value="Unpaid" {% if invoice[7] == "Unpaid" %}selected{% endif %}>Unpaid</option>
+                            <option value="Paid" {% if invoice[7] == "Paid" %}selected{% endif %}>Paid</option>
+                            <option value="Partial" {% if invoice[7] == "Partial" %}selected{% endif %}>Partial</option>
+                        </select>
+
+                        <select name="payment_method">
+                            <option value="Cash" {% if invoice[10] == "Cash" %}selected{% endif %}>Cash</option>
+                            <option value="UPI" {% if invoice[10] == "UPI" %}selected{% endif %}>UPI</option>
+                            <option value="Card" {% if invoice[10] == "Card" %}selected{% endif %}>Card</option>
+                            <option value="Bank Transfer" {% if invoice[10] == "Bank Transfer" %}selected{% endif %}>Bank Transfer</option>
+                            <option value="Other" {% if invoice[10] == "Other" %}selected{% endif %}>Other</option>
+                        </select>
+
+                        <input type="number" step="0.01" name="amount_paid" placeholder="Paid Amount" value="{{ invoice[8] }}">
+
+                        <input type="date" name="due_date" value="{{ invoice[11] }}">
+
+                        <button type="submit">Update</button>
+                    </form>
+                    {% else %}
+                        <span class="status-cancelled">Locked</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/invoice/{{ invoice[0] }}" class="small-btn">View</a>
+                    <a href="/download_invoice/{{ invoice[0] }}" class="small-btn">PDF</a>
+
+                    {% if invoice[12] == 0 %}
+                        <a href="/cancel_invoice/{{ invoice[0] }}" class="delete-btn"
+                           onclick="return confirm('Cancel this invoice? Stock will be restored and ledger will be adjusted.')">
+                           Cancel
+                        </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if invoices|length == 0 %}
+            <div class="note-box">
+                <p>No invoices found for selected filters.</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">Back to Home</a>
+        <a href="/create_invoice" class="back-btn">Create Invoice</a>
+    </div>
+
+</body>
+</html>

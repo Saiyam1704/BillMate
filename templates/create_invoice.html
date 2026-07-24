@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Invoice - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Create Invoice</h1>
+
+        <form action="/save_invoice" method="POST" class="invoice-form">
+
+            <div class="form-section">
+                <h2>Customer Details</h2>
+
+                <select name="customer_id" required>
+                    <option value="">Select Customer</option>
+                    {% for customer in customers %}
+                    <option value="{{ customer[0] }}">
+                        {{ customer[1] }} - {{ customer[2] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-section">
+                <h2>Products</h2>
+
+                <div id="product-container">
+
+                    <div class="product-row">
+                        <select name="product_id" required>
+                            <option value="">Select Product</option>
+                            {% for product in products %}
+                            <option value="{{ product[0] }}">
+                                {{ product[1] }} - ₹{{ product[3] }} - GST {{ product[4] }}% - Stock {{ product[5] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+
+                        <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+                        <button type="button" class="remove-product-btn" onclick="removeProductRow(this)">Remove</button>
+                    </div>
+
+                </div>
+
+                <button type="button" class="add-product-btn" onclick="addProductRow()">+ Add Another Product</button>
+            </div>
+
+            <div class="form-section">
+                <h2>Payment Details</h2>
+
+                <select name="payment_status" id="payment_status" required onchange="togglePaymentFields()">
+                    <option value="Unpaid">Unpaid</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Partial">Partial</option>
+                </select>
+
+                <select name="payment_method" required>
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <input type="number" step="0.01" name="amount_paid" id="amount_paid" placeholder="Amount Paid" value="0">
+
+                <input type="date" name="due_date" id="due_date">
+            </div>
+
+            <button type="submit" class="generate-btn">Generate Invoice</button>
+        </form>
+
+        <div class="note-box">
+            <p><strong>Multiple Product Billing:</strong></p>
+            <p>You can add more than one product in a single invoice using the <strong>+ Add Another Product</strong> button.</p>
+            <p><strong>Paid:</strong> Full bill amount paid. Balance will be ₹0.</p>
+            <p><strong>Unpaid:</strong> No payment received. Full bill amount will be balance.</p>
+            <p><strong>Partial:</strong> Enter the amount received from customer. Balance will be calculated automatically.</p>
+        </div>
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+    <script>
+        function addProductRow() {
+            const container = document.getElementById("product-container");
+
+            const row = document.createElement("div");
+            row.className = "product-row";
+
+            row.innerHTML = `
+                <select name="product_id" required>
+                    <option value="">Select Product</option>
+                    {% for product in products %}
+                    <option value="{{ product[0] }}">
+                        {{ product[1] }} - ₹{{ product[3] }} - GST {{ product[4] }}% - Stock {{ product[5] }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+                <button type="button" class="remove-product-btn" onclick="removeProductRow(this)">Remove</button>
+            `;
+
+            container.appendChild(row);
+        }
+
+        function removeProductRow(button) {
+            const container = document.getElementById("product-container");
+            const rows = container.getElementsByClassName("product-row");
+
+            if (rows.length > 1) {
+                button.parentElement.remove();
+            } else {
+                alert("At least one product is required.");
+            }
+        }
+
+        function togglePaymentFields() {
+            let status = document.getElementById("payment_status").value;
+            let amountPaid = document.getElementById("amount_paid");
+            let dueDate = document.getElementById("due_date");
+
+            if (status === "Paid") {
+                amountPaid.value = "0";
+                amountPaid.placeholder = "Auto full amount";
+                dueDate.value = "";
+            } 
+            else if (status === "Unpaid") {
+                amountPaid.value = "0";
+                amountPaid.placeholder = "No amount paid";
+            } 
+            else {
+                amountPaid.value = "";
+                amountPaid.placeholder = "Enter partial paid amount";
+            }
+        }
+
+        window.onload = togglePaymentFields;
+    </script>
+
+</body>
+</html>

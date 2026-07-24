@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+*.db
+
+# Generated invoices
+invoices/
+
+# Generated receipts
+receipts/
+
+# Backup files
+backups/
+
+# VS Code settings
+.vscode/

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Customer - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Edit Customer</h1>
+
+        <form action="/update_customer/{{ customer[0] }}" method="POST" class="form-box">
+            <input type="text" name="name" value="{{ customer[1] }}" placeholder="Customer Name" required>
+            <input type="text" name="phone" value="{{ customer[2] }}" placeholder="Phone Number" required>
+            <input type="email" name="email" value="{{ customer[3] }}" placeholder="Email">
+            <input type="text" name="address" value="{{ customer[4] }}" placeholder="Address">
+            <input type="text" name="gstin" value="{{ customer[5] }}" placeholder="GSTIN">
+
+            <button type="submit">Update Customer</button>
+        </form>
+
+        <a href="/customers" class="back-btn">Back to Customers</a>
+    </div>
+
+</body>
+</html>

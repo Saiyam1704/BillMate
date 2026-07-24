@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Product Management</h1>
+
+        <form action="/add_product" method="POST" class="form-box">
+            <input type="text" name="name" placeholder="Product Name" required>
+            <input type="text" name="category" placeholder="Category">
+            <input type="number" step="0.01" name="price" placeholder="Price" required>
+            <input type="number" step="0.01" name="gst_rate" placeholder="GST Rate %" required>
+            <input type="number" name="stock" placeholder="Stock Quantity" required>
+            <input type="text" name="hsn_code" placeholder="HSN Code">
+
+            <button type="submit">Add Product</button>
+        </form>
+
+        <h2>Product List</h2>
+
+        <form action="/products" method="GET" class="search-box">
+            <input type="text" name="search" placeholder="Search by product name, category or HSN code" value="{{ search }}">
+            <button type="submit">Search</button>
+            <a href="/products" class="clear-btn">Clear</a>
+        </form>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>GST %</th>
+                <th>Stock</th>
+                <th>HSN Code</th>
+                <th>Action</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product[0] }}</td>
+                <td>{{ product[1] }}</td>
+                <td>{{ product[2] }}</td>
+                <td>₹{{ product[3] }}</td>
+                <td>{{ product[4] }}%</td>
+                <td>{{ product[5] }}</td>
+                <td>{{ product[6] }}</td>
+                <td>
+                    <a href="/edit_product/{{ product[0] }}" class="small-btn">Edit</a>
+
+                    <a href="/delete_product/{{ product[0] }}" class="delete-btn"
+                       onclick="return confirm('Are you sure you want to delete this product?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

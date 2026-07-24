@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Ledger Details - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Customer Ledger Details</h1>
+
+        <div class="ledger-summary">
+            <h2>{{ customer[1] }}</h2>
+            <p><strong>Phone:</strong> {{ customer[2] }}</p>
+            <p><strong>Email:</strong> {{ customer[3] }}</p>
+            <p><strong>Address:</strong> {{ customer[4] }}</p>
+            <p><strong>GSTIN:</strong> {{ customer[5] }}</p>
+
+            {% if current_balance > 0 %}
+                <h2 class="balance-danger">Current Pending Balance: ₹{{ current_balance }}</h2>
+            {% else %}
+                <h2 class="balance-clear">Current Pending Balance: ₹0</h2>
+            {% endif %}
+        </div>
+
+        {% if current_balance > 0 %}
+            <a href="/receive_payment/{{ customer[0] }}" class="back-btn">Receive Payment</a>
+        {% endif %}
+
+        <h2>Ledger Entries</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Invoice No</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Balance</th>
+                <th>Method</th>
+                <th>Note</th>
+            </tr>
+
+            {% for entry in ledger_entries %}
+            <tr>
+                <td>{{ entry[0] }}</td>
+                <td>{{ entry[1] }}</td>
+                <td>{{ entry[2] }}</td>
+
+                <td>
+                    {% if entry[9] %}
+                        {{ entry[9] }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+
+                <td>{{ entry[3] }}</td>
+                <td>₹{{ entry[4] }}</td>
+                <td>₹{{ entry[5] }}</td>
+                <td>₹{{ entry[6] }}</td>
+                <td>{{ entry[7] }}</td>
+                <td>{{ entry[8] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if ledger_entries|length == 0 %}
+            <div class="note-box">
+                <p>No ledger entries found for this customer.</p>
+            </div>
+        {% endif %}
+
+        <a href="/customer_ledger" class="back-btn">Back to Customer Ledger</a>
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>

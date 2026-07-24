@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Invoice - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Invoice Generated</h1>
+
+        <div class="invoice-box" id="print-area">
+
+            <!-- Business Details -->
+            <div class="business-header">
+                <h2>{{ profile[1] }}</h2>
+                <p><strong>Owner:</strong> {{ profile[2] }}</p>
+                <p><strong>Phone:</strong> {{ profile[3] }}</p>
+                <p><strong>Email:</strong> {{ profile[4] }}</p>
+                <p><strong>Address:</strong> {{ profile[5] }}</p>
+                <p><strong>GSTIN:</strong> {{ profile[6] }}</p>
+                <p><strong>UPI ID:</strong> {{ profile[7] }}</p>
+            </div>
+
+            <hr>
+
+            <!-- Invoice Details -->
+            <h3>Invoice Details</h3>
+
+            {% if invoice[17] == 1 %}
+                <div class="cancelled-box">
+                    <strong>CANCELLED INVOICE</strong>
+                    <p>Cancelled On: {{ invoice[18] }}</p>
+                </div>
+            {% endif %}
+
+            <p><strong>Invoice No:</strong> {{ invoice[1] }}</p>
+            <p><strong>Date:</strong> {{ invoice[2] }}</p>
+            <p><strong>Payment Method:</strong> {{ invoice[14] }}</p>
+
+            {% if invoice[15] %}
+                <p><strong>Due Date:</strong> {{ invoice[15] }}</p>
+            {% else %}
+                <p><strong>Due Date:</strong> N/A</p>
+            {% endif %}
+
+            <p>
+                <strong>Payment Status:</strong>
+
+                {% if invoice[17] == 1 %}
+                    <span class="status-cancelled">Cancelled</span>
+                {% elif invoice[11] == "Paid" %}
+                    <span class="status-paid">Paid</span>
+                {% elif invoice[11] == "Partial" %}
+                    <span class="status-partial">Partial</span>
+                {% else %}
+                    <span class="status-unpaid">Unpaid</span>
+                {% endif %}
+            </p>
+
+            <p><strong>Amount Paid:</strong> ₹{{ invoice[12] }}</p>
+            <p><strong>Balance Amount:</strong> ₹{{ invoice[13] }}</p>
+
+            <hr>
+
+            <!-- Customer Details -->
+            <h3>Customer Details</h3>
+            <p><strong>Name:</strong> {{ invoice[6] }}</p>
+            <p><strong>Phone:</strong> {{ invoice[7] }}</p>
+            <p><strong>Email:</strong> {{ invoice[8] }}</p>
+            <p><strong>Address:</strong> {{ invoice[9] }}</p>
+            <p><strong>GSTIN:</strong> {{ invoice[10] }}</p>
+
+            <a href="/view_customer_ledger/{{ invoice[16] }}" class="small-btn no-print">View Customer Ledger</a>
+
+            <hr>
+
+            <!-- Product Details -->
+            <h3>Product Details</h3>
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>HSN Code</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>GST %</th>
+                    <th>Total</th>
+                </tr>
+
+                {% for item in items %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }}</td>
+                    <td>{{ item[2] }}</td>
+                    <td>₹{{ item[3] }}</td>
+                    <td>{{ item[4] }}%</td>
+                    <td>₹{{ item[5] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <div class="total-box">
+                <p><strong>Subtotal:</strong> ₹{{ invoice[3] }}</p>
+                <p><strong>GST Amount:</strong> ₹{{ invoice[4] }}</p>
+                <h2>Grand Total: ₹{{ invoice[5] }}</h2>
+                <h3>Paid Amount: ₹{{ invoice[12] }}</h3>
+                <h3>Balance Amount: ₹{{ invoice[13] }}</h3>
+            </div>
+
+            <hr>
+
+            <div class="bank-box">
+                <p><strong>Bank Details:</strong> {{ profile[8] }}</p>
+                <p><strong>UPI ID:</strong> {{ profile[7] }}</p>
+            </div>
+
+        </div>
+
+        <div class="no-print">
+            <button onclick="window.print()" class="back-btn">Print Invoice</button>
+
+            <a href="/download_invoice/{{ invoice[0] }}" class="back-btn">Download PDF</a>
+            <a href="/invoices" class="back-btn">Invoice History</a>
+            <a href="/create_invoice" class="back-btn">Create Another Invoice</a>
+
+            {% if invoice[17] == 0 %}
+                <a href="/cancel_invoice/{{ invoice[0] }}" class="delete-btn"
+                   onclick="return confirm('Are you sure you want to cancel this invoice? Stock will be restored and ledger balance will be adjusted.')">
+                   Cancel Invoice
+                </a>
+            {% endif %}
+
+            <a href="/" class="back-btn">Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

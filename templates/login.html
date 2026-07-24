@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="auth-body">
+
+    <div class="auth-wrapper">
+
+        <div class="auth-brand-panel">
+            <div class="brand-badge">BillMate</div>
+
+            <h1>Smart Billing, Inventory & Ledger System</h1>
+
+            <p>
+                Manage invoices, customers, products, payments, stock, reports and customer ledger
+                from one modern business dashboard.
+            </p>
+
+            <div class="auth-feature-list">
+                <div>Multiple Product Billing</div>
+                <div>Customer Ledger / Khata</div>
+                <div>Stock & Sales Reports</div>
+                <div>PDF Invoice & Payment Receipts</div>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Login to continue to your dashboard</p>
+
+                {% if error %}
+                    <div class="error-box">{{ error }}</div>
+                {% endif %}
+
+                <form action="/login" method="POST">
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="auth-btn">Login</button>
+                </form>
+
+                <div class="auth-switch">
+                    <p>New to BillMate?</p>
+                    <a href="/register">Create your account</a>
+                </div>
+
+                <div class="demo-login-box">
+                    <p><strong>Default Admin Login</strong></p>
+                    <p>Username: admin</p>
+                    <p>Password: admin123</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

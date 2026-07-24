@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Reports - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Sales Reports</h1>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <h2>{{ total_invoices }}</h2>
+                <p>Total Active Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_sales }}</h2>
+                <p>Total Sales</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_paid }}</h2>
+                <p>Total Paid</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_balance }}</h2>
+                <p>Total Balance</p>
+            </div>
+
+            <div class="card">
+                <h2>₹{{ total_gst }}</h2>
+                <p>Total GST</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ paid_count }}</h2>
+                <p>Paid Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ unpaid_count }}</h2>
+                <p>Unpaid Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ partial_count }}</h2>
+                <p>Partial Invoices</p>
+            </div>
+
+            <div class="card">
+                <h2>{{ cancelled_count }}</h2>
+                <p>Cancelled Invoices</p>
+            </div>
+        </div>
+
+        <h2>Top Selling Products</h2>
+
+        <table>
+            <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Total Quantity Sold</th>
+                <th>Total Sales Amount</th>
+            </tr>
+
+            {% for product in product_sales %}
+            <tr>
+                <td>{{ product[0] }}</td>
+                <td>{{ product[1] }}</td>
+                <td>{{ product[2] }}</td>
+                <td>₹{{ product[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if product_sales|length == 0 %}
+            <div class="note-box">
+                <p>No product sales found yet.</p>
+            </div>
+        {% endif %}
+
+        <h2>Invoice Report</h2>
+
+        <table>
+            <tr>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Grand Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Method</th>
+                <th>Due Date</th>
+            </tr>
+
+            {% for invoice in invoice_reports %}
+            <tr>
+                <td>{{ invoice[0] }}</td>
+                <td>{{ invoice[1] }}</td>
+                <td>{{ invoice[2] }}</td>
+                <td>₹{{ invoice[3] }}</td>
+                <td>₹{{ invoice[4] }}</td>
+                <td>₹{{ invoice[5] }}</td>
+
+                <td>
+                    {% if invoice[6] == "Paid" %}
+                        <span class="status-paid">Paid</span>
+                    {% elif invoice[6] == "Partial" %}
+                        <span class="status-partial">Partial</span>
+                    {% else %}
+                        <span class="status-unpaid">Unpaid</span>
+                    {% endif %}
+                </td>
+
+                <td>{{ invoice[7] }}</td>
+
+                <td>
+                    {% if invoice[8] %}
+                        {{ invoice[8] }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        {% if invoice_reports|length == 0 %}
+            <div class="note-box">
+                <p>No invoices found yet.</p>
+            </div>
+        {% endif %}
+
+        <a href="/" class="back-btn">Back to Home</a>
+        <a href="/invoices" class="back-btn">Invoice History</a>
+    </div>
+
+</body>
+</html>

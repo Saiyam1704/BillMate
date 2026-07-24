@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receive Payment - BillMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="page-container">
+        <h1>Receive Customer Payment</h1>
+
+        <div class="ledger-summary">
+            <h2>{{ customer[1] }}</h2>
+            <p><strong>Phone:</strong> {{ customer[2] }}</p>
+            <p><strong>Email:</strong> {{ customer[3] }}</p>
+            <p><strong>Current Pending Balance:</strong> ₹{{ current_balance }}</p>
+        </div>
+
+        <form action="/save_customer_payment/{{ customer[0] }}" method="POST" class="form-box">
+
+            <input type="number" step="0.01" name="amount_received" placeholder="Amount Received" required>
+
+            <select name="payment_method" required>
+                <option value="Cash">Cash</option>
+                <option value="UPI">UPI</option>
+                <option value="Card">Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input type="text" name="note" placeholder="Note / Transaction ID / Remarks">
+
+            <button type="submit">Save Payment</button>
+        </form>
+
+        <div class="note-box">
+            <p><strong>Note:</strong> After saving payment, the amount will be deducted from this customer's pending ledger balance.</p>
+        </div>
+
+        <a href="/view_customer_ledger/{{ customer[0] }}" class="back-btn">Back to Ledger</a>
+        <a href="/customer_ledger" class="back-btn">Customer Ledger</a>
+        <a href="/" class="back-btn">Back to Home</a>
+    </div>
+
+</body>
+</html>
